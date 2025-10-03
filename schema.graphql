@@ -1,0 +1,48 @@
+type Token @entity {
+  id: ID! # address
+  name: String!
+  symbol: String!
+  candles: [Candle!]! @derivedFrom(field: "token")
+  swaps: [Swap!]! @derivedFrom(field: "token")
+}
+
+type Candle @entity {
+  id: ID! # time + period + token (represented as the association with Token)
+  time: Int!
+  period: Int!
+  lastBlock: Int!
+  token: Token!
+
+  tokenTotalAmount: BigInt!
+  nativeTotalAmount: BigInt!
+  usdTotalAmount: BigDecimal!
+  open: BigDecimal!
+  close: BigDecimal!
+  low: BigDecimal!
+  high: BigDecimal!
+  openUSD: BigDecimal!
+  closeUSD: BigDecimal!
+  lowUSD: BigDecimal!
+  highUSD: BigDecimal!
+}
+
+type Swap @entity {
+  id: ID! # transaction hash
+  token: Token!
+
+  sender: Bytes!
+  price: BigDecimal!
+  priceUSD: BigDecimal!  
+  amountTokenSwapped: BigDecimal!
+  amountNativeSwapped: BigDecimal!
+  amountUSDSwapped: BigDecimal!
+  type: String! # Example: "Buy" or "Sell"
+  timestamp: Int!
+  blockNumber: Int!
+  index: Int!
+}
+
+type Bundle @entity {
+  id: ID!
+  nativePrice: BigDecimal! # price of Native in USD
+}

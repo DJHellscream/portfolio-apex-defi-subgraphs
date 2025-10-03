@@ -1,0 +1,109 @@
+specVersion: 1.0.0
+description: APEX Trade Candles (1m, 5m, 15m, 1h, 4h, 1d, 1w, 1M)
+indexerHints:
+  prune: auto
+schema:
+  file: ./schema.graphql
+dataSources:
+  # First Old Factory
+  - kind: ethereum
+    name: BIFKN314Factory_OLD
+    network: base
+    source:
+      address: "0xEE6dC294Bc5688E33cAFE19a7781799eDb532e67"
+      abi: BIFKN314Factory_OLD
+      startBlock: 15117723
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.7
+      language: wasm/assemblyscript
+      entities:
+        - Token
+      abis:
+        - name: BIFKN314Factory_OLD
+          file: ./abis/BIFKN314Factory_old.json
+      eventHandlers:
+        - event: TokenCreated(indexed address,string,string,address,address,uint256)
+          handler: handleTokenCreatedFromOldFactory
+      file: ./src/oldfactory.ts
+  # Second Old Factory
+  - kind: ethereum
+    name: BIFKN314Factory_OLD_2
+    network: base
+    source:
+      address: "0x4cCF7aa5736C5E8B6Da5234D1014B5019F50cb56"
+      abi: BIFKN314Factory_OLD
+      startBlock: 17585725
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.7
+      language: wasm/assemblyscript
+      entities:
+        - Token
+      abis:
+        - name: BIFKN314Factory_OLD
+          file: ./abis/BIFKN314Factory_old.json
+      eventHandlers:
+        - event: TokenCreated(indexed address,string,string,address,address,uint256)
+          handler: handleTokenCreatedFromOldFactory
+      file: ./src/oldfactory.ts
+  # Current Factory
+  - kind: ethereum
+    name: BIFKN314FactoryV2
+    network: base
+    source:
+      address: "0x10d11Eb1d5aB87E65518458F990311480b321061"
+      abi: BIFKN314FactoryV2
+      startBlock: 21686253
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.7
+      language: wasm/assemblyscript
+      entities:
+        - Token
+      abis:
+        - name: BIFKN314FactoryV2
+          file: ./abis/BIFKN314FactoryV2.json
+      eventHandlers:
+        - event: TokenCreated(indexed address,string,string,address,address,uint256)
+          handler: handleTokenCreated
+      file: ./src/candles.ts
+  - kind: ethereum/contract
+    name: UniswapPair
+    network: base
+    source:
+      address: "0x88A43bbDF9D098eEC7bCEda4e2494615dfD9bB9C" # USDC/NATIVE pair address
+      abi: UniswapPair
+      startBlock: 15117723
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.7
+      language: wasm/assemblyscript
+      entities:
+        - Bundle
+      abis:
+        - name: UniswapPair
+          file: ./abis/UniswapPair.json
+      eventHandlers:
+        - event: Sync(uint112,uint112)
+          handler: handleSync
+      file: ./src/uniswapPairMapping.ts
+templates:
+  - kind: ethereum/contract
+    name: BIFKN314
+    network: base
+    source:
+      abi: BIFKN314
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.7
+      language: wasm/assemblyscript
+      entities:
+        - Token
+      abis:
+        - name: BIFKN314
+          file: ./abis/BIFKN314.json
+      eventHandlers:
+        - event: Swap(indexed address,uint256,uint256,uint256,uint256,bool)
+          handler: handleSwap
+      file: ./src/candles.ts

@@ -1,0 +1,27 @@
+{
+  "name": "apex-candles-subgraph",
+  "license": "UNLICENSED",
+  "scripts": {
+    "codegen": "graph codegen",
+    "ca": "graph codegen avalanche.yaml",
+    "cb": "graph codegen base.yaml",
+    "ce": "graph codegen ethereum.yaml",
+    "build": "graph build",
+    "ba": "graph build avalanche.yaml",
+    "bb": "graph build base.yaml",
+    "be": "graph build ethereum.yaml",
+    "create-local": "graph create --node http://localhost:8020/ bifkn314-candlesWithUSD-testnet",
+    "remove-local": "graph remove --node http://localhost:8020/ bifkn314-candlesWithUSD-testnet",
+    "deploy-local": "graph deploy --node http://localhost:8020/ --ipfs http://localhost:5001 bifkn314-candlesWithUSD-testnet",
+    "test": "graph test"
+  },
+  "dependencies": {
+    "@graphprotocol/graph-cli": "0.71.1",
+    "@graphprotocol/graph-ts": "0.32.0",
+    "@types/node": "*",
+    "typescript": "^5.4.5"
+  },
+  "devDependencies": {
+    "matchstick-as": "0.5.0"
+  }
+}

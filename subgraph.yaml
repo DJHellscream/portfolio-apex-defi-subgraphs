@@ -1,0 +1,85 @@
+specVersion: 1.0.0
+indexerHints:
+  prune: auto
+schema:
+  file: ./schema.graphql
+dataSources:
+  - kind: ethereum
+    name: BIFKN314Factory_OLD
+    network: fuji
+    source:
+      address: "0x52c21aD1a9Da2eD35202ff37C8A57581Db56BB11"
+      abi: BIFKN314Factory_OLD
+      startBlock: 34215774
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.7
+      language: wasm/assemblyscript
+      entities:
+        - Token
+      abis:
+        - name: BIFKN314Factory_OLD
+          file: ./abis/BIFKN314Factory_old.json
+      eventHandlers:
+        - event: TokenCreated(indexed address,string,string,address,address,uint256)
+          handler: handleTokenCreatedFromOldFactory
+      file: ./src/oldfactory.ts
+  - kind: ethereum
+    name: BIFKN314Factory
+    network: fuji
+    source:
+      address: "0xd8cb907e3aC03f25Bc13e98F4988b5c59978590A"
+      abi: BIFKN314Factory
+      startBlock: 35032833
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.7
+      language: wasm/assemblyscript
+      entities:
+        - Token
+      abis:
+        - name: BIFKN314Factory
+          file: ./abis/BIFKN314Factory.json
+      eventHandlers:
+        - event: TokenCreated(indexed address,string,string,address,address,uint256)
+          handler: handleTokenCreated
+      file: ./src/candles.ts
+  - kind: ethereum/contract
+    name: UniswapPair
+    network: fuji
+    source:
+      address: "0x9371619C8E2A487D57FB9F8E36Bcb0317Bff0529" # USDC/NATIVE pair address
+      abi: UniswapPair
+      startBlock: 32594005
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.7
+      language: wasm/assemblyscript
+      entities:
+        - Bundle
+      abis:
+        - name: UniswapPair
+          file: ./abis/UniswapPair.json
+      eventHandlers:
+        - event: Sync(uint112,uint112)
+          handler: handleSync
+      file: ./src/uniswapPairMapping.ts
+templates:
+  - kind: ethereum/contract
+    name: BIFKN314
+    network: fuji
+    source:
+      abi: BIFKN314
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.7
+      language: wasm/assemblyscript
+      entities:
+        - Token
+      abis:
+        - name: BIFKN314
+          file: ./abis/BIFKN314.json
+      eventHandlers:
+        - event: Swap(indexed address,uint256,uint256,uint256,uint256,bool)
+          handler: handleSwap
+      file: ./src/candles.ts
